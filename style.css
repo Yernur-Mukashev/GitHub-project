@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.5;
+}
+
+/* ------ Светлая тема ------ */
+body.light-theme {
+    background-color: #f4f6f9;
+    color: #1a1a2e;
+}
+
+/* ------ Тёмная тема ------ */
+body.dark-theme {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+/* ------ Layout ------ */
+.app {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+}
+
+/* ------ Переключатель темы ------ */
+.theme-switcher {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.theme-toggle {
+    position: relative;
+    width: 72px;
+    height: 36px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    overflow: hidden;
+    transition: background 0.3s;
+}
+
+body.light-theme .theme-toggle {
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-theme .theme-toggle {
+    background: #1e293b;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.theme-toggle .icon {
+    font-size: 16px;
+    z-index: 1;
+    transition: opacity 0.3s;
+}
+
+.theme-toggle .toggle-ball {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+body.light-theme .theme-toggle .toggle-ball {
+    background: #6366f1;
+    transform: translateX(0);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+body.dark-theme .theme-toggle .toggle-ball {
+    background: #818cf8;
+    transform: translateX(36px);
+    box-shadow: 0 2px 8px rgba(129, 140, 248, 0.4);
+}
+
+body.light-theme .theme-toggle .moon {
+    opacity: 0.4;
+}
+
+body.dark-theme .theme-toggle .sun {
+    opacity: 0.4;
+}
+
+/* ------ Header ------ */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+.link {
+    text-decoration: none;
+}
+
+.logo {
+    width: 200px;
+}
+
+body.dark-theme .logo path {
+    fill: #f1f5f9;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+}
+
+body.light-theme .subtitle {
+    color: #64748b;
+}
+
+body.dark-theme .subtitle {
+    color: #94a3b8;
+}
+
+/* ------ Поиск ------ */
+.search-box {
+    display: flex;
+    gap: 12px;
+    max-width: 560px;
+    margin: 0 auto 48px;
+}
+
+.user-name-input {
+    flex: 1;
+    height: 52px;
+    padding: 0 20px;
+    border-radius: 14px;
+    border: 2px solid;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+    outline: none;
+}
+
+body.light-theme .user-name-input {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #1a1a2e;
+}
+
+body.dark-theme .user-name-input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+.user-name-input:focus {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+body.light-theme .user-name-input:focus {
+    border-color: #6366f1;
+}
+
+body.dark-theme .user-name-input:focus {
+    border-color: #818cf8;
+}
+
+.user-name-input::placeholder {
+    color: #94a3b8;
+}
+
+.search-user-name {
+    height: 52px;
+    padding: 0 28px;
+    border-radius: 14px;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+body.light-theme .search-user-name {
+    background: #6366f1;
+}
+
+body.dark-theme .search-user-name {
+    background: #818cf8;
+}
+
+.search-user-name:hover {
+    transform: translateY(-1px);
+}
+
+body.light-theme .search-user-name:hover {
+    background: #4f46e5;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+body.dark-theme .search-user-name:hover {
+    background: #a5b4fc;
+    box-shadow: 0 6px 16px rgba(129, 140, 248, 0.35);
+}
+
+.search-user-name:active {
+    transform: translateY(0);
+}
+
+/* ------ Карточки репозиториев ------ */
+.repos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 56px;
+}
+
+.repo-card {
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.light-theme .repo-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-theme .repo-card {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.repo-card:hover {
+    transform: translateY(-4px);
+}
+
+body.light-theme .repo-card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    border-color: #6366f1;
+}
+
+body.dark-theme .repo-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    border-color: #818cf8;
+}
+
+.repo-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    word-break: break-word;
+    margin: 0;
+}
+
+body.light-theme .repo-name {
+    color: #1a1a2e;
+}
+
+body.dark-theme .repo-name {
+    color: #f1f5f9;
+}
+
+.favBtn {
+    margin-top: auto;
+    height: 42px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+body.light-theme .favBtn {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+body.dark-theme .favBtn {
+    background: #312e81;
+    color: #c7d2fe;
+}
+
+.favBtn:hover {
+    filter: brightness(1.05);
+}
+
+.favBtn.favourited {
+    background: #22c55e !important;
+    color: white !important;
+}
+
+.favBtn.favourited:hover {
+    background: #16a34a !important;
+}
+
+/* ------ Избранное ------ */
+.favourites-section {
+    border-radius: 16px;
+    padding: 28px 32px;
+    border: 1px solid;
+}
+
+body.light-theme .favourites-section {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-theme .favourites-section {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.favourites-section h2 {
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.favourites {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.favourites li a {
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    display: inline-block;
+    padding: 4px 0;
+}
+
+body.light-theme .favourites li a {
+    color: #6366f1;
+}
+
+body.dark-theme .favourites li a {
+    color: #818cf8;
+}
+
+.favourites li a:hover {
+    text-decoration: underline;
+}
+
+body.light-theme .favourites li a:hover {
+    color: #4f46e5;
+}
+
+body.dark-theme .favourites li a:hover {
+    color: #a5b4fc;
+}
+
+.favourites:empty::after {
+    content: "Пока ничего нет в избранном";
+    font-style: italic;
+}
+
+body.light-theme .favourites:empty::after {
+    color: #64748b;
+}
+
+body.dark-theme .favourites:empty::after {
+    color: #94a3b8;
+}
+
+/*------ Адаптив --------*/
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-user-name {
+        width: 100%;
+    }
+
+    .repos {
+        grid-template-columns: 1fr;
+    }
+}
